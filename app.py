@@ -2,6 +2,7 @@
 import streamlit as st
 import pandas as pd
 from model import predict_demand, mae, r2
+from twists import show_twists
 
 # Page configuration
 st.set_page_config(
@@ -27,10 +28,14 @@ st.sidebar.info(
 
 page = st.sidebar.radio(
     "Navigation",
-    ["Dashboard", "Demand Prediction",
-     "Historical Data", "Model Performance"]
+    [
+        "Dashboard",
+        "Demand Prediction",
+        "Historical Data",
+        "Model Performance",
+        "Unexpected Twists"
+    ]
 )
-
 # ---------------- DASHBOARD ----------------
 
 if page == "Dashboard":
@@ -260,6 +265,11 @@ elif page == "Model Performance":
         "The model is trained and evaluated "
         "using simulated historical canteen data."
     )
+
+# ---------------- UNEXPECTED TWISTS ----------------
+elif page == "Unexpected Twists":
+
+    show_twists(df)
 
 # Footer
 st.divider()
